@@ -1,0 +1,1 @@
+https://robots.thoughtbot.com/setting-up-webpack-for-react-and-hot-module-replacement
