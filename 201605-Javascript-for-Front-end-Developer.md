@@ -327,3 +327,10 @@ objSayColor() //"blue"
 #### toLocaleString(), toString(), valueOf()
 * toLocaleString(), toString() : 함수 코드 자체를 string 으로 변환하여 반환(디버깅용으로만 사용할 것)
 * valueOf() : 함수 자체를 반환
+
+
+# 22장 고급 테크닉
+## 22.1 고급 함수
+### 22.1.1 안전한 타입 탐지
+```javacript
+```
