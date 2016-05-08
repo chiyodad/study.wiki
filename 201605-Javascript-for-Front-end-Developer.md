@@ -1,4 +1,19 @@
 **`프론트엔드 개발자를 위한 자바스크립트 완벽 가이드`를 요약 정리 위키입니다.**
+https://jsfiddle.net/chiyodad/2bz0vt84/3/ 참고
+```html
+<div id="debug"></div>
+```
+```javascript
+var debug = {
+  obj : document.getElementById("debug"),
+  log : function(v){
+     return debug.obj.innerHTML += (v && typeof v == 'object' ? JSON.stringify(v) : v + '') +"<br/>" ;
+  }
+}
+```
+
+> 더 좋은 웹용 디버거는 hika 님 소스 [참고](https://github.com/hikaMaeng/broadcast/blob/gh-pages/lesson1/index.html)
+ 
 # 5장 참조 타입
 ## 5.5 Function 타입
 
@@ -116,3 +131,42 @@ data.sort(createComparisonFunction("age"));
 alert(data[0].name);
 
 ```
+
+### 5.5.4 함수의 내부구조
+* arguments
+* this
+
+#### argument
+* 함수에 전달된 인자를 모두 포함하는 배열의 일종.
+* 함수 매개변수를 표현하는 것이 주요 목적
+* callee : arguments 객체의 소유자 함수를 가리키는 포인터
+
+```javascript
+function factorial(num){
+  return num <= 1 ? 1 : num * factorial(num-1)
+}
+``` 
+재귀 함수 수행시 `factorial`이라는 함수의 이름이 절대 변경되어서는 안된다. 
+> 함수 이름 변경시 내부 로직도 수정해야함!
+
+```javascript
+function factorial(num){
+  return num <= 1 ? 1 : num * arguments.callee(num-1)
+}
+
+debug.log(factorial(5));
+``` 
+`factorial`이라는 이름에 대한 의존성이 사라짐
+
+```javascript
+var trueFactorial = factorial;
+
+factorial = function(){
+  return 0;
+}
+```
+
+#### this
+* 함수가 실행 중인 컨텍스트 객체에 대한 참조
+* 
+
