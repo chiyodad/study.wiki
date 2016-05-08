@@ -132,9 +132,11 @@ alert(data[0].name);
 
 ```
 
-### 5.5.4 함수의 내부구조
+### 5.5.4 함수의 내부 구조 (내부 객체)
+
 * arguments
 * this
+* caller (ES5 이후)
 
 #### argument
 * 함수에 전달된 인자를 모두 포함하는 배열의 일종.
@@ -168,5 +170,160 @@ factorial = function(){
 
 #### this
 * 함수가 실행 중인 컨텍스트 객체에 대한 참조
-* 
+* 웹페이지 전역 스코프에서 호출하면 window 
 
+```javascript
+window.color = "red";
+var o = { color : "blue" } ;
+
+function sayColor(){
+  alert(this.color); //"red"
+}
+
+o.sayColor = sayColor;
+o.sayColor(); //"blue"
+```
+
+#### caller (ES5 이후)
+
+* 해당 함수를 호출한 함수에 대한 참조 정보를 저장함.
+* 전역 스코프에서 호출하면 `null` 이 저장함.
+
+```javascript
+debug.log("#### caller");
+
+function outer(){
+  inner();
+  innerCallee();
+}
+
+function inner(){
+  debug.log("inner.caller : "+ inner.caller); 
+}
+
+function innerCallee(){
+  debug.log("callee.caller : " + arguments.callee.caller); // strict mode 에서는 에러 발생
+}
+
+outer();
+```
+
+### 5.5.5 함수 프로퍼티와 메서드
+* length : 넘겨받을 인자의 수
+* prototype : 모든 참조타입의 인스턴스 메서드가 존재
+
+* apply() 
+* call() 
+* bind()
+
+* toLocaleString()
+* toString()
+* valueOf()
+
+
+#### length
+
+```javascript
+debug.log("### 5.5.5");
+debug.log("#### length");
+
+function sayName(name){
+  alert(name);
+}
+
+function sum(num1, num2){
+  return num1 + num2 ;
+}
+
+function sayHi(){
+  alert("hi");
+}
+
+debug.log(sayName.length); //1
+debug.log(sum.length); //2
+debug.log(sayHi.length); //0
+```
+
+#### prototype
+모든 참조 타입 인스턴스 메서드가 존재함 (6장 참조)
+> ex) toString, valueOf()
+
+#### apply() 와 call()
+##### apply(this, arg)
+apply() 메서드는 매개변수로 소유자 함수에 넘길 this와 매개변수 배열을 받는다.
+두 번째 매개 변수는 Array의 인스턴스이거나 arguments의 객체일 수도 있다.
+
+```javascript 
+
+function sum(num1, num2){
+  debug.log(arguments.callee.caller);
+  return num1 + num2 ;
+}
+
+function callSum1(num1, num2){
+  return sum.apply(this, arguments); //arguments 객체 
+}
+
+function callSum2(num1, num2){
+  return sum.apply(this, [num1, num2]); // array 
+}
+
+console.log(callSum1(10, 10));
+console.log(callSum2(10, 10));
+```
+
+##### call(this, arg1, arg2 ...)
+call()은 기본적으로 apply()와 동일한 기능을 수행하지만 인자 전달 방식이 다르다.
+
+```javascript
+debug.log("#### call()");
+
+function sum(num1, num2){
+  debug.log(arguments.callee.caller);
+  return num1 + num2 ;
+}
+
+function callSum(num1, num2){
+  return sum.call(this, num1, num2); // 펼쳐서 줘야 함
+}
+
+debug.log(callSum(10, 10)); //20
+```
+apply 와 call은 비슷하지만 인수 전달 방식이 다르므로 대상 함수에 따라 구현하여 쓴다.
+
+
+##### apply 와 call 을 이용한 context change
+```javascript
+debug.log("#### apply(), call() 로 this 바꾸기");
+
+window.color ="red" ;
+var o = { color : "blue"}
+
+function sayColor(){
+  debug.log(this.color);
+}
+
+sayColor(); //red
+sayColor.call(this); //red
+sayColor.call(window);//red
+sayColor.call(o); //blue
+```
+
+#### bind() (ES5 이후)
+22장에 보충 설명
+
+```javascript
+window.color ="red" ;
+var o = { color : "blue"}
+
+function sayColor(){
+  debug.log(this.color);
+}
+
+var objSayColor = sayColor.bind(o);
+objSayColor() //"blue"
+```
+
+#### toLocaleString(), toString(), valueOf()
+* toLocaleString(), toString() : 함수 코드 자체를 string 으로 변환하여 반환(디버깅용으로만 사용할 것)
+* valueOf() : 함수 자체를 반환
