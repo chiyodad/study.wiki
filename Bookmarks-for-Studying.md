@@ -33,8 +33,9 @@ http://purecss.io/
 ### Ruby on Rails
 * RoR 한국어 가이드
 http://rubykr.github.io/rails_guides/association_basics.html
-* 멋쟁이 사자처럼
-http://www.likelion.net/
+* 멋쟁이 사자처럼  
+http://www.likelion.net/  
+http://codestudy.kr/
 
 ### Djnago
 * 장고 걸스 
