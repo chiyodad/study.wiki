@@ -44,6 +44,9 @@ http://tutorial.djangogirls.org/ko/
 * tryhelloworld
 http://tryhelloworld.co.kr/
 
+* 예제로 배우는 Python 프로그래밍 : 장고
+http://pythonstudy.xyz/python/django
+
 ### Spring
 * 스프링으로 블로그 만들기 
 http://millky.com/@origoni/folder/30/post/list
