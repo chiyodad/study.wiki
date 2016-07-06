@@ -33,8 +33,19 @@ http://purecss.io/
 ### Ruby on Rails
 * RoR 한국어 가이드
 http://rubykr.github.io/rails_guides/association_basics.html
+* 멋쟁이 사자처럼
+http://www.likelion.net/
 
 ### Djnago
+* 장고 걸스 
+http://tutorial.djangogirls.org/ko/
+
+* tryhelloworld
+http://tryhelloworld.co.kr/
+
+### Spring
+* 스프링으로 블로그 만들기 
+http://millky.com/@origoni/folder/30/post/list
 
 # ETC
 * ideone 
