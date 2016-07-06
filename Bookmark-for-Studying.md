@@ -1,5 +1,15 @@
 # Language
+## JAVA
+* 생활코딩
+https://opentutorials.org/course/1223
+* 인프런
+https://www.inflearn.com/course/%EC%9E%90%EB%B0%94-%EC%8A%A4%ED%94%84%EB%A7%81-%EA%B0%95%EC%A2%8C/
+* 점프 투 자바
+https://wikidocs.net/book/31
 
+## Python
+* codecademy
+https://www.codecademy.com/ko/tracks/python-ko
 
 # Web
 ## Web 기초
@@ -7,9 +17,22 @@
 ### HTML
 
 ### CSS
+* CSS Layout 을 배웁시다
+http://ko.learnlayout.com/no-layout.html
+
+
+#### CSS framework 
+* bootstrap
+http://getbootstrap.com/
+
+* pure CSS
+http://purecss.io/
+
 
 ## Web Framework
 ### Ruby on Rails
+* RoR 한국어 가이드
+http://rubykr.github.io/rails_guides/association_basics.html
 
 ### Djnago
 
